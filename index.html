@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b4f3a" />
+  <meta name="description" content="নামাজের সময়সূচী | Prayer Times BD — বাংলাদেশের প্রতিটি প্রান্তের নামাজের সময়সূচী।" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <title>নামাজের সময়সূচী | Prayer Times BD</title>
+</head>
+<body>
+  <div class="geo-pattern-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="crescent-badge" aria-hidden="true">☪</span>
+        <div>
+          <h1 class="brand-title" data-i18n="brandTitle">নামাজের সময়সূচী | Prayer Times BD</h1>
+          <p class="brand-tagline" data-i18n="tagline">বাংলাদেশের প্রতিটি প্রান্তের নামাজের সময়সূচী।</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="langToggleBtn" class="btn btn-ghost" aria-label="Switch Language">
+          English / বাংলা
+        </button>
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost" aria-label="Toggle Light or Dark Mode">
+          <span id="themeIcon">🌙</span>
+          <span data-i18n="themeLabel">ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="demo-banner" role="note">
+      <strong data-i18n="demoBadge">ডেমো তথ্য (Demonstration Data):</strong>
+      <span data-i18n="demoText">এই প্রিভিউতে নমুনা সময়সূচী ও ডেমো লোকেশন দেখানো হয়েছে। ধাপে ধাপে ৬৪ জেলা, লাইভ API ও অ্যালার্ম যুক্ত করা হবে।</span>
+    </div>
+
+    <!-- Hero: Mosque Backdrop, Live Dhaka Clock & Next Prayer Countdown -->
+    <section class="hero-card" aria-labelledby="clockHeading">
+      <div class="hero-overlay"></div>
+      <div class="hero-grid">
+        <div class="clock-panel">
+          <div class="location-pill">
+            <span>📍</span>
+            <strong id="activeLocationLabel">ঢাকা (Dhaka) — ঢাকা বিভাগ</strong>
+            <span id="activeCoordsLabel" class="coords-text">23.8103° N, 90.4125° E</span>
+          </div>
+
+          <h2 id="clockHeading" class="sr-only">Live Bangladesh Time</h2>
+          <div id="liveClock" class="digital-clock" aria-live="polite">05:46:00 AM</div>
+          <div class="date-meta">
+            <span id="gregorianDateLabel">সোমবার, ২১ ডিসেম্বর ২০২৬</span>
+            <span>•</span>
+            <span id="hijriDateLabel">২৯ জমাদিউস সানি ১৪৪৮ (ডেমো)</span>
+          </div>
+          <p id="syncStatusLabel" class="sync-note" data-i18n="timezoneNote">
+            সময় অঞ্চল: Asia/Dhaka (UTC+6, দিবালোক সংরক্ষণ ছাড়াই স্থায়ী)
+          </p>
+        </div>
+
+        <div class="countdown-panel">
+          <span class="gold-tag" data-i18n="nextPrayerLabel">পরবর্তী নামাজ</span>
+          <div id="nextPrayerName" class="next-prayer-name">ফজর (Fajr)</div>
+          <div id="nextPrayerTime" class="next-prayer-time">05:18 AM</div>
+          <div class="countdown-box">
+            <span data-i18n="remainingLabel">বাকি সময়</span>
+            <strong id="countdownTimer" class="countdown-digits">00:00:00</strong>
+          </div>
+          <p class="calculation-note" data-i18n="calcNote">
+            হানাফি (Hanafi) আসর গণনা সেটিংস (পরবর্তী ধাপে AlAdhan API সংযুক্ত হবে)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Controls -->
+    <section class="card section-block" aria-labelledby="locationHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="locationHeading" data-i18n="locationHeading">অবস্থান নির্বাচন (৬৪ জেলা ও বিভাগ)</h2>
+          <p class="section-sub" data-i18n="locationSub">
+            বিভাগ, জেলা বা উপজেলা নির্বাচন করুন, অথবা অনুমতি সাপেক্ষে GPS ব্যবহার করুন।
+          </p>
+        </div>
+        <button type="button" id="gpsBtn" class="btn btn-gold" data-i18n="useGps">
+          📡 বর্তমান অবস্থান (GPS)
+        </button>
+      </div>
+
+      <div class="location-controls">
+        <div class="field">
+          <label for="districtSearch" data-i18n="searchLabel">জেলা খুঁজুন</label>
+          <input type="search" id="districtSearch" placeholder="যেমন: ঢাকা, চট্টগ্রাম, সিলেট..." />
+        </div>
+
+        <div class="field">
+          <label for="divisionSelect" data-i18n="divisionLabel">বিভাগ (Division)</label>
+          <select id="divisionSelect">
+            <option value="all">সকল বিভাগ (All Divisions)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="districtSelect" data-i18n="districtLabel">জেলা (District — ৬৪)</label>
+          <select id="districtSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="upazilaSelect" data-i18n="upazilaLabel">উপজেলা (Upazila)</label>
+          <select id="upazilaSelect"></select>
+        </div>
+      </div>
+
+      <div id="locationFeedback" class="feedback-bar" role="status" aria-live="polite">
+        ডেমো ডেটা সেট লোড হয়েছে (৬৪ জেলার পূর্ণ তালিকা পরবর্তী ধাপে যুক্ত হবে)।
+      </div>
+    </section>
+
+    <!-- Five Daily Prayer Cards -->
+    <section class="section-block" aria-labelledby="prayersHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="prayersHeading" data-i18n="fivePrayersHeading">দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচী</h2>
+          <p class="section-sub" data-i18n="fivePrayersSub">বর্তমান ওয়াক্ত, পরবর্তী ওয়াক্ত এবং অবশিষ্ট সময় দেখুন।</p>
+        </div>
+      </div>
+
+      <div id="prayerCardsGrid" class="prayer-grid"></div>
+    </section>
+
+    <!-- Prayer Notifications & Alarm Preferences -->
+    <section class="card section-block" aria-labelledby="alarmHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="alarmHeading" data-i18n="alarmHeading">নামাজের অ্যালার্ম ও নোটিফিকেশন</h2>
+          <p class="section-sub" data-i18n="alarmSub">
+            প্রতিটি ওয়াক্তের জন্য অ্যালার্ম চালু বা বন্ধ করুন এবং আজানের অডিও ও পূর্ব-সতর্কতা নির্ধারণ করুন।
+          </p>
+        </div>
+        <button type="button" id="permissionBtn" class="btn btn-primary" data-i18n="requestPermBtn">
+          🔔 নোটিফিকেশন অনুমতি দিন
+        </button>
+      </div>
+
+      <div class="alarm-options-bar">
+        <label class="inline-check">
+          <input type="checkbox" id="azanAudioToggle" />
+          <span data-i18n="azanToggleLabel">লাইসেন্সপ্রাপ্ত আজান অডিও প্লেব্যাক সক্রিয় করুন (ঐচ্ছিক)</span>
+        </label>
+
+        <label class="inline-select">
+          <span data-i18n="leadTimeLabel">ওয়াক্তের আগে সতর্কতা:</span>
+          <select id="leadTimeSelect">
+            <option value="0">ঠিক সময়ে (On time)</option>
+            <option value="5">৫ মিনিট আগে</option>
+            <option value="10">১০ মিনিট আগে</option>
+            <option value="15">১৫ মিনিট আগে</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="alarmTogglesList" class="alarm-toggles-grid"></div>
+
+      <p id="alarmStatusText" class="feedback-bar" role="status">
+        নোটিফিকেশন স্ট্যাটাস: ব্রাউজার ট্যাব খোলা থাকলে স্থানীয় অ্যালার্ম কাজ করবে; পেজ সম্পূর্ণ বন্ধ থাকলে সাধারণ ওয়েব পেজ অ্যালার্ম নিশ্চিত নয় (PWA/Web Push পরবর্তী ধাপে পর্যালোচনা করা হবে)।
+      </p>
+    </section>
+
+    <!-- Monthly Prayer Calendar -->
+    <section class="card section-block" aria-labelledby="calendarHeading">
+      <div class="section-head calendar-head">
+        <div>
+          <h2 id="calendarHeading" data-i18n="calendarHeading">মাসিক নামাজের ক্যালেন্ডার (ডেমো)</h2>
+          <p class="section-sub" data-i18n="calendarSub">নির্বাচিত জেলার মাসিক সময়সূচী দেখুন, মাস/বছর বদলান বা প্রিন্ট করুন।</p>
+        </div>
+
+        <div class="calendar-actions">
+          <select id="calMonthSelect" aria-label="Select Month"></select>
+          <select id="calYearSelect" aria-label="Select Year">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+          </select>
+          <button type="button" id="printCalendarBtn" class="btn btn-ghost" data-i18n="printBtn">
+            🖨️ প্রিন্ট / সংরক্ষণ
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th data-i18n="colDate">তারিখ</th>
+              <th data-i18n="pFajr">ফজর (Fajr)</th>
+              <th data-i18n="pDhuhr">যোহর (Dhuhr)</th>
+              <th data-i18n="pAsr">আসর (Asr)</th>
+              <th data-i18n="pMaghrib">মাগরিব (Maghrib)</th>
+              <th data-i18n="pIsha">এশা (Isha)</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyCalendarBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Additional Islamic Features Architecture -->
+    <section class="section-block" aria-labelledby="extrasHeading">
+      <h2 id="extrasHeading" class="section-title-only" data-i18n="extrasHeading">অতিরিক্ত ইসলামিক বিভাগসমূহ</h2>
+      <div class="extras-grid">
+        <article class="card extra-card">
+          <h3 data-i18n="ramadanTitle">রমজান সময়সূচী (সেহরি ও ইফতার)</h3>
+          <p id="ramadanPreview" data-i18n="ramadanDesc">
+            নির্বাচিত জেলার সেহরি শেষ সময় ও ইফতারের সময়সূচী প্রদর্শনের কাঠামো প্রস্তুত।
+          </p>
+          <span class="status-pill" data-i18n="phaseReady">আর্কিটেকচার প্রস্তুত</span>
+        </article>
+
+        <article class="card extra-card">
+          <h3 data-i18n="hijriTitle">হিজরি ক্যালেন্ডার</h3>
+          <p data-i18n="hijriDesc">
+            ইসলামি মাস ও তারিখের কাঠামো প্রস্তুত; নির্ভরযোগ্য হিজরি তারিখ ডেটা পরবর্তী ধাপে যুক্ত হবে।
+          </p>
+          <span class="status-pill" data-i18n="phaseReady">আর্কিটেকচার প্রস্তুত</span>
+        </article>
+
+        <article class="card extra-card">
+          <h3 data-i18n="qiblaTitle">কিবলার দিক (Qibla Compass)</h3>
+          <p id="qiblaAngleText" data-i18n="qiblaDesc">
+            মক্কার কাবার দিক নির্দেশনা (ডিভাইস কম্পাস সমর্থিত হলে লাইভ অ্যাঙ্গেল দেখাবে)।
+          </p>
+          <button type="button" id="qiblaBtn" class="btn btn-small btn-ghost" data-i18n="qiblaBtn">
+            🧭 কিবলা কোণ গণনা
+          </button>
+        </article>
+
+        <article class="card extra-card">
+          <h3 data-i18n="reminderTitle">দৈনিক ইসলামিক স্মরণিকা</h3>
+          <p id="dailyReminderText">
+            “নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের জন্য অবশ্যকর্তব্য।” — সূরা আন-নিসা (৪:১০৩)
+          </p>
+          <button type="button" id="nextReminderBtn" class="btn btn-small btn-ghost" data-i18n="nextReminderBtn">
+            পরবর্তী স্মরণিকা
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>নামাজের সময়সূচী | Prayer Times BD</strong> — <span data-i18n="tagline">বাংলাদেশের প্রতিটি প্রান্তের নামাজের সময়সূচী।</span>
+      </div>
+      <div class="footer-note" data-i18n="footerNote">
+        ডেমো ডেটা প্রদর্শিত হচ্ছে। অথরিটি-ভেরিফায়েড সময়সূচীর সাথে তুলনা না করা পর্যন্ত গণনাকৃত সময় ১০০% অফিশিয়াল হিসেবে দাবি করা হয় না।
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/data/demo-locations.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
